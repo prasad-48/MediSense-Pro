@@ -1,0 +1,36 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+ENV/
+
+# Environment
+.env
+.env.*
+!.env.example
+
+# Editors and OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Build and test outputs
+build/
+dist/
+htmlcov/
+.coverage
+coverage.xml
+
+# Data and local artifacts
+*.log
+*.sqlite3
+vector_store/*
+!.vector_store/.gitkeep
