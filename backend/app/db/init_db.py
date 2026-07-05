@@ -1,31 +1,32 @@
 """Database initialization utilities."""
+
 from sqlalchemy import text
 
-from app.db.session import Base, engine, get_engine
+import app.models  # noqa: F401  Import models to register metadata.
+from app.db.session import Base, get_engine
 
 
 def create_all_tables() -> None:
     """Create all database tables."""
-    Base.metadata.create_all(bind=engine)
+    Base.metadata.create_all(bind=get_engine())
 
 
 def drop_all_tables() -> None:
-    """Drop all database tables. Use with caution."""
-    Base.metadata.drop_all(bind=engine)
+    """Drop all database tables."""
+    Base.metadata.drop_all(bind=get_engine())
 
 
 def init_db() -> None:
-    """Initialize database with all tables."""
+    """Initialize the database."""
     create_all_tables()
 
 
 def check_db_connection() -> bool:
-    """Check database connection."""
+    """Check database connectivity."""
     try:
-        db_engine = get_engine()
-        with db_engine.connect() as conn:
+        engine = get_engine()
+        with engine.connect() as conn:
             conn.execute(text("SELECT 1"))
-            conn.commit()
         return True
     except Exception:
         return False
